@@ -1,2 +1,3 @@
 - Gateway
-  - [Properties](./Gateway#properties)
+  - [Service](./Gateway#service)
+  - [Routes](./Gateway#routes)
