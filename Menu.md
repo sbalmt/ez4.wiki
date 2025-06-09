@@ -1,0 +1,2 @@
+- Gateway
+  - [Properties](./Gateway#properties)
