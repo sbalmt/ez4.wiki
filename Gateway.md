@@ -1,5 +1,3 @@
-# Gateway
-
 ## Service
 
 Use the `Http.Service` contract to declare how your API Gateway service will be deployed.
