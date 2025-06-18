@@ -23,10 +23,10 @@ export declare class MyApiService extends Http.Service {
 | Property              | Description                                    |
 | --------------------- | ---------------------------------------------- |
 | name                  | Display name for the service.                  |
-| [routes](#Routes)     | Tuple containing all routes objects.           |
-| [defaults](#Defaults) | Default values for all routes and the service. |
-| [cors](#CORS)         | CORS configuration.                            |
-| cache                 | Cache configuration.                           |
+| [routes](#routes)     | Tuple containing all routes objects.           |
+| [defaults](#defaults) | Default values for all routes and the service. |
+| [cors](#cors)         | CORS configuration.                            |
+| [cache](#cache)       | Cache configuration.                           |
 | variables             | Variables for all route handlers.              |
 | services              | Services for all route handlers.               |
 
@@ -138,3 +138,30 @@ export declare class MyApiService extends Http.Service {
 | allowHeaders     | List of allowed headers.                                         |
 | exposeHeaders    | List of exposed headers.                                         |
 | maxAge           | Determines how long the preflight result can be cached.          |
+
+### Cache
+
+Use this top-level property to specify how the authorization cache will behave in the service. For a more well-structured caching behavior, consider using the Distribution service in front of your API.
+
+```ts
+export declare class MyApiService extends Http.Service {
+  // Cache configuration.
+  cache: {
+    authorizerTTL: 10; // Don't invoke the authorization lambda in subsequent requests for the same "user" for 10 seconds.
+  };
+
+  routes: [
+    {
+      path: 'GET /my-route';
+      authorizer: typeof authWithApiKey;
+      handler: typeof myHandlerFunction;
+    },
+  ];
+}
+```
+
+### Cache properties
+
+| Property      | Description                                   |
+| ------------- | --------------------------------------------- |
+| authorizerTTL | TTL (in seconds) for the authorization cache. |
