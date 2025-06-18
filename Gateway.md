@@ -74,7 +74,7 @@ export declare class MyApiService extends Http.Service {
 | httpErrors | Map of status codes for known exceptions.              |
 | cors       | A flag indicating the route is allowed on CORS.        |
 
-### Defaults
+## Defaults
 
 Use this top-level property to specify all the default values to be used across the service and routes.
 
@@ -106,7 +106,7 @@ export declare class MyApiService extends Http.Service {
 | httpErrors   | Default map of status codes for known exceptions.           |
 | logRetention | Default number of days for log retention.                   |
 
-### CORS
+## CORS
 
 Use this top-level property to specify how the cross origin resource sharing (CORS) will behave in the service.
 
@@ -139,7 +139,7 @@ export declare class MyApiService extends Http.Service {
 | exposeHeaders    | List of exposed headers.                                         |
 | maxAge           | Determines how long the preflight result can be cached.          |
 
-### Cache
+## Cache
 
 Use this top-level property to specify how the authorization cache will behave in the service. For a more well-structured caching behavior, consider using the Distribution service in front of your API.
 
