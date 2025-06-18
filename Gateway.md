@@ -1,52 +1,66 @@
+## Installation
+
+```sh
+npm i @ez4/gateway -D
+```
+
 ## Service
 
-Use the `Http.Service` contract to declare how your API Gateway service will be deployed.
+Use the `Http.Service` contract to declare how your **API Gateway** service will be deployed.
 
 ```ts
 export declare class MyApiService extends Http.Service {
-  name: 'Display Name';
+  name: 'My API';
 
   routes: [];
+
+  // Other properties...
 }
 ```
 
-### Service Properties
+### Service properties
 
-| Property  | Description                                    |
-| --------- | ---------------------------------------------- |
-| name      | Display name for the service.                  |
-| routes    | Tuple containing all route objects.            |
-| defaults  | Default values for all routes and the service. |
-| cors      | CORS configuration.                            |
-| cache     | Cache configuration.                           |
-| variables | Variables for all route handlers.              |
-| services  | Services for all route handlers.               |
+| Property              | Description                                    |
+| --------------------- | ---------------------------------------------- |
+| name                  | Display name for the service.                  |
+| [routes](#Routes)     | Tuple containing all routes objects.           |
+| [defaults](#Defaults) | Default values for all routes and the service. |
+| [cors](#CORS)         | CORS configuration.                            |
+| cache                 | Cache configuration.                           |
+| variables             | Variables for all route handlers.              |
+| services              | Services for all route handlers.               |
 
 ## Routes
 
-A route can be declared following a regular type or the contract `Http.Route`, and there's no difference between them.
+Routes are how endpoints are made available in the API to be called using HTTP requests. A route can be declared following a regular type or the contract `Http.Route`, and there's no difference between them.
 
 ```ts
+// Route using a contract type.
 declare class MyApiRoute implements Http.Route {
   path: 'GET /my-route';
-
   handler: typeof myHandlerFunction;
 }
 
-export declare class MyApiService extends Http.Service {
-  name: 'Display Name';
+// Route using a regular type.
+type MyApiRoute2 = {
+  path: 'GET /my-route-2';
+  handler: typeof myHandlerFunction2;
+};
 
+export declare class MyApiService extends Http.Service {
   routes: [
     MyApiRoute,
+    MyApiRoute2,
+    // Route using a regular inline type.
     {
-      path: 'GET /my-route-2';
-      handler: typeof myHandlerFunction2;
+      path: 'GET /my-route-3';
+      handler: typeof myHandlerFunction3;
     },
   ];
 }
 ```
 
-### Route Properties
+### Route properties
 
 | Property   | Description                                            |
 | ---------- | ------------------------------------------------------ |
@@ -58,10 +72,69 @@ export declare class MyApiService extends Http.Service {
 | memory     | Maximum memory allocated for the lambda.               |
 | variables  | Variables associated with the route.                   |
 | httpErrors | Map of status codes for known exceptions.              |
-| cors       | A flag indicating this route is allowed on CORS.       |
+| cors       | A flag indicating the route is allowed on CORS.        |
 
-### Installation
+### Defaults
 
-```sh
-npm i @ez4/gateway -D
+Use this top-level property to specify all the default values to be used across the service and routes.
+
+```ts
+export declare class MyApiService extends Http.Service {
+  // Default lambda configuration.
+  defaults: {
+    timeout: 90;
+    memory: 256;
+  };
+
+  routes: [
+    {
+      path: 'GET /my-route';
+      handler: typeof myHandlerFunction;
+      timeout: 15; // Overwrite default timeout.
+    },
+  ];
+}
 ```
+
+### Defaults properties
+
+| Property     | Description                                                 |
+| ------------ | ----------------------------------------------------------- |
+| listener     | Default function invoked for route life-cycle events.       |
+| timeout      | Default maximum execution time for the API and the lambdas. |
+| memory       | Default maximum memory allocated for the lambdas.           |
+| httpErrors   | Default map of status codes for known exceptions.           |
+| logRetention | Default number of days for log retention.                   |
+
+### CORS
+
+Use this top-level property to specify how the cross origin resource sharing (CORS) will behave in the service.
+
+```ts
+export declare class MyApiService extends Http.Service {
+  // CORS configuration.
+  cors: {
+    allowOrigins: ['http://localhost'];
+    allowMethods: ['POST'];
+  };
+
+  routes: [
+    {
+      path: 'GET /my-route';
+      handler: typeof myHandlerFunction;
+      cors: true; // Allow 'GET' method in the CORS.
+    },
+  ];
+}
+```
+
+### CORS properties
+
+| Property         | Description                                                      |
+| ---------------- | ---------------------------------------------------------------- |
+| allowOrigins     | List of allowed origins.                                         |
+| allowMethods     | List of allowed methods (HTTP Verbs).                            |
+| allowCredentials | Determines whether or not requests can be made with credentials. |
+| allowHeaders     | List of allowed headers.                                         |
+| exposeHeaders    | List of exposed headers.                                         |
+| maxAge           | Determines how long the preflight result can be cached.          |
