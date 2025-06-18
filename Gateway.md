@@ -147,7 +147,9 @@ Use this top-level property to specify how the authorization cache will behave i
 export declare class MyApiService extends Http.Service {
   // Cache configuration.
   cache: {
-    authorizerTTL: 10; // Don't invoke the authorization lambda in subsequent requests for the same "user" for 10 seconds.
+    authorizerTTL: 10; // Don't invoke the authorization lambda 
+                       // in subsequent requests for the same "user" 
+                       // for 10 seconds.
   };
 
   routes: [
