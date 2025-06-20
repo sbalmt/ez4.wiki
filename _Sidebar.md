@@ -1,3 +1,3 @@
-- Gateway
-  - [Service](./Gateway#service)
-  - [Routes](./Gateway#routes)
+- [Gateway](./gateway)
+  - [Service](./gateway#service)
+  - [Routes](./gateway#routes)
