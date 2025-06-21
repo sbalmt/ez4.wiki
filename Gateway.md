@@ -6,9 +6,11 @@ npm i @ez4/gateway -D
 
 ## Service
 
-Use the `Http.Service` contract to declare how your **API Gateway** service will be deployed.
+Use the `Http.Service` contract to declare how the gateway service will be deployed.
 
 ```ts
+import type { Http } from '@ez4/gateway';
+
 export declare class MyApiService extends Http.Service {
   name: 'My API';
 
@@ -32,9 +34,11 @@ export declare class MyApiService extends Http.Service {
 
 ## Routes
 
-Routes are how endpoints are made available in the API to be called using HTTP requests. A route can be declared following a regular type or the contract `Http.Route`, and there's no difference between them.
+Routes are how endpoints are made available in the gateway to be called using HTTP requests. A route can be declared following a regular type or the `Http.Route` contract, and there's no difference between them.
 
 ```ts
+import type { Http } from '@ez4/gateway';
+
 // Route using a contract type.
 declare class MyApiRoute implements Http.Route {
   path: 'GET /my-route';
@@ -76,9 +80,11 @@ export declare class MyApiService extends Http.Service {
 
 ## Defaults
 
-Use this top-level property to specify all the default values to be used across the service and routes.
+Use this top-level property to specify all the default configurations to be used across the service and routes.
 
 ```ts
+import type { Http } from '@ez4/gateway';
+
 export declare class MyApiService extends Http.Service {
   // Default lambda configuration.
   defaults: {
@@ -108,9 +114,11 @@ export declare class MyApiService extends Http.Service {
 
 ## CORS
 
-Use this top-level property to specify how the cross origin resource sharing (CORS) will behave in the service.
+Use this top-level property to specify how the cross-origin resource sharing (CORS) will behave in the service.
 
 ```ts
+import type { Http } from '@ez4/gateway';
+
 export declare class MyApiService extends Http.Service {
   // CORS configuration.
   cors: {
@@ -144,6 +152,8 @@ export declare class MyApiService extends Http.Service {
 Use this top-level property to specify how the authorization cache will behave in the service. For a more well-structured caching behavior, consider using the Distribution service in front of your API.
 
 ```ts
+import type { Http } from '@ez4/gateway';
+
 export declare class MyApiService extends Http.Service {
   // Cache configuration.
   cache: {
