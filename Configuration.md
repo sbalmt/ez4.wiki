@@ -25,12 +25,12 @@ export default {
 
 | Property       | Description                                                         |
 | -------------- | ------------------------------------------------------------------- |
-| prefix         | Prefix applied to all resources created by EZ4.                     |
+| prefix         | Prefix applied to all resources created on the deploy.              |
 | projectName    | Name used for all resources in the project.                         |
 | debugMode      | Enables verbose logging for debugging purposes.                     |
 | forceMode      | Forces operations, bypassing certain safety checks.                 |
-| confirm        | If `true`, requires confirmation before deploying resources.        |
-| sourceFiles    | List of source file paths that contains resources definitions.      |
+| confirm        | If `true`, requires confirmation before changing resources.         |
+| sourceFiles    | List of source file paths that contain resource definitions.        |
 | packageFile    | Path to a custom `package.json` file, if not using the default one. |
 | stateFile      | Configurations for the state file.                                  |
 | importProjects | Import other **EZ4** projects to share resources.                   |
