@@ -1,3 +1,4 @@
+- [Configuration](./configuration)
 - [Gateway](./gateway)
   - [Service](./gateway#service)
   - [Routes](./gateway#routes)
