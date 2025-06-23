@@ -22,19 +22,19 @@ export declare class MyApiService extends Http.Service {
 
 ### Service properties
 
-| Property              | Description                                    |
-| --------------------- | ---------------------------------------------- |
-| name                  | Display name for the service.                  |
-| [routes](#routes)     | Tuple containing all routes objects.           |
-| [defaults](#defaults) | Default values for all routes and the service. |
-| [cors](#cors)         | CORS configuration.                            |
-| [cache](#cache)       | Cache configuration.                           |
-| variables             | Variables for all route handlers.              |
-| services              | Services for all route handlers.               |
+| Property                | Type   | Description                                    |
+| ----------------------- | ------ | ---------------------------------------------- |
+| name                    | string | Display name for the service.                  |
+| [routes](#routes)       | tuple  | List containing all routes objects.            |
+| [defaults](#defaults)   | object | Default values for all routes and the service. |
+| [cors](#cors)           | object | CORS configuration.                            |
+| [cache](#cache)         | object | Cache configuration.                           |
+| [variables](#variables) | object | Variables for all route handlers.              |
+| [services](#services)   | object | Services for all route handlers.               |
 
 ## Routes
 
-Routes are how endpoints are made available in the gateway to be called using HTTP requests. A route can be declared following a regular type or the `Http.Route` contract, and there's no difference between them.
+Use this top-level property to specify how endpoints are made available in the gateway to be called using HTTP requests. A route can be declared following a regular type or the `Http.Route` contract, and there's no difference between them.
 
 ```ts
 import type { Http } from '@ez4/gateway';
@@ -66,17 +66,18 @@ export declare class MyApiService extends Http.Service {
 
 ### Route properties
 
-| Property   | Description                                            |
-| ---------- | ------------------------------------------------------ |
-| path       | Route path following the format `HTTP-VERB /path`.     |
-| handler    | Function invoked to handle route requests.             |
-| authorizer | Function invoked to authorize route requests.          |
-| listener   | Function invoked for the route life-cycle events.      |
-| timeout    | Maximum execution time for the API and lambda handler. |
-| memory     | Maximum memory allocated for the lambda.               |
-| variables  | Variables associated with the route.                   |
-| httpErrors | Map of status codes for known exceptions.              |
-| cors       | A flag indicating the route is allowed on CORS.        |
+| Property     | Type     | Description                                            |
+| ------------ | -------- | ------------------------------------------------------ |
+| path         | string   | Route path following the format `HTTP-VERB /path`.     |
+| handler      | function | Function invoked to handle route requests.             |
+| authorizer   | function | Function invoked to authorize route requests.          |
+| logRetention | integer  | Number of days for log retention.                      |
+| httpErrors   | map      | Map of status codes for known exceptions.              |
+| listener     | function | Function invoked for the route life-cycle events.      |
+| timeout      | integer  | Maximum execution time for the API and lambda handler. |
+| memory       | integer  | Maximum memory allocated for the lambda.               |
+| variables    | object   | Variables associated with the route.                   |
+| cors         | boolean  | A flag indicating the route is allowed on CORS.        |
 
 ## Defaults
 
@@ -104,13 +105,13 @@ export declare class MyApiService extends Http.Service {
 
 ### Defaults properties
 
-| Property     | Description                                                 |
-| ------------ | ----------------------------------------------------------- |
-| listener     | Default function invoked for route life-cycle events.       |
-| timeout      | Default maximum execution time for the API and the lambdas. |
-| memory       | Default maximum memory allocated for the lambdas.           |
-| httpErrors   | Default map of status codes for known exceptions.           |
-| logRetention | Default number of days for log retention.                   |
+| Property     | Type     | Description                                                 |
+| ------------ | -------- | ----------------------------------------------------------- |
+| httpErrors   | map      | Default map of status codes for known exceptions.           |
+| logRetention | integer  | Default number of days for log retention.                   |
+| listener     | function | Default function invoked for route life-cycle events.       |
+| timeout      | integer  | Default maximum execution time for the API and the lambdas. |
+| memory       | integer  | Default maximum memory allocated for the lambdas.           |
 
 ## CORS
 
@@ -138,18 +139,18 @@ export declare class MyApiService extends Http.Service {
 
 ### CORS properties
 
-| Property         | Description                                                      |
-| ---------------- | ---------------------------------------------------------------- |
-| allowOrigins     | List of allowed origins.                                         |
-| allowMethods     | List of allowed methods (HTTP Verbs).                            |
-| allowCredentials | Determines whether or not requests can be made with credentials. |
-| allowHeaders     | List of allowed headers.                                         |
-| exposeHeaders    | List of exposed headers.                                         |
-| maxAge           | Determines how long the preflight result can be cached.          |
+| Property         | Type    | Description                                             |
+| ---------------- | ------- | ------------------------------------------------------- |
+| maxAge           | integer | Determines how long the preflight result can be cached. |
+| allowCredentials | boolean | Determines requests can be made with credentials.       |
+| allowMethods     | tuple   | List of allowed methods (HTTP Verbs).                   |
+| allowOrigins     | tuple   | List of allowed origins.                                |
+| allowHeaders     | tuple   | List of allowed headers.                                |
+| exposeHeaders    | tuple   | List of exposed headers.                                |
 
 ## Cache
 
-Use this top-level property to specify how the authorization cache will behave in the service. For a more well-structured caching behavior, consider using the Distribution service in front of your API.
+Use this top-level property to specify how the authorization cache will behave in the service. For a more well-structured caching behavior, consider using the Distribution service in front of the API.
 
 ```ts
 import type { Http } from '@ez4/gateway';
@@ -157,9 +158,9 @@ import type { Http } from '@ez4/gateway';
 export declare class MyApiService extends Http.Service {
   // Cache configuration.
   cache: {
-    authorizerTTL: 10; // Don't invoke the authorization lambda 
-                       // in subsequent requests for the same "user" 
-                       // for 10 seconds.
+    // Don't invoke the authorization lambda in subsequent requests
+    // for the same "user" for 10 seconds.
+    authorizerTTL: 10;
   };
 
   routes: [
@@ -174,6 +175,45 @@ export declare class MyApiService extends Http.Service {
 
 ### Cache properties
 
-| Property      | Description                                   |
-| ------------- | --------------------------------------------- |
-| authorizerTTL | TTL (in seconds) for the authorization cache. |
+| Property      | Type    | Description                                   |
+| ------------- | ------- | --------------------------------------------- |
+| authorizerTTL | integer | TTL (in seconds) for the authorization cache. |
+
+## Variables
+
+Use this top-level property to specify all the environment variables shared across the service route handlers and the service route authorizers.
+
+```ts
+import type { Environment } from '@ez4/common';
+import type { Http } from '@ez4/gateway';
+
+export declare class MyApiService extends Http.Service {
+  routes: [];
+
+  variables: {
+    STATIC_VALUE: 'static value...';
+    ENVIRONMENT_VALUE: Environment.Variable<'ENV_VAR_NAME'>;
+  };
+}
+```
+
+## Services
+
+Use this top-level property to specify the service consumers shared across the service route handlers.
+
+```ts
+import type { Environment } from '@ez4/common';
+import type { Http } from '@ez4/gateway';
+
+import type { AnotherService } './another-service.ts'
+
+export declare class MyApiService extends Http.Service {
+  routes: [];
+
+  services: {
+    anotherService: Environment.Service<AnotherService>;
+  };
+}
+```
+
+> `AnotherService` is the consumer client from another resource provisioned with **EZ4**.
