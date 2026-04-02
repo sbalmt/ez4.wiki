@@ -1,1 +1,0 @@
-The wiki isn't ready, please check the [repository](https://github.com/sbalmt/ez4) instead.
